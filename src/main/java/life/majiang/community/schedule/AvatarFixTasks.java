@@ -29,7 +29,11 @@ public class AvatarFixTasks {
     @Autowired
     private UFileService uFileService;
 
-    @Scheduled(fixedRate = 1000 * 60 * 10)
+    // 这个任务会把 GitHub 头像下载后转存到 UCloud 图床（需要 UCLOUD_* 密钥）。
+    // 密钥已外置到环境变量，本地没有配置，启动时会刷一屏 Hmac-SHA1 签名失败。
+    // 头像本身用 GitHub 的原始 URL 就能显示，本地开发不需要转存，先禁用。
+    // 如需恢复：配好 UCLOUD_UFILE_PUBLIC_KEY / PRIVATE_KEY 后取消下面这行注释。
+    // @Scheduled(fixedRate = 1000 * 60 * 10)
     public void fixUserAvatar() {
         int offset = 0;
         int limit = 20;

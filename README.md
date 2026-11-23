@@ -1,134 +1,176 @@
-## 码问
+# 码问社区
 
-## 在线演示地址
-[https://www.mawen.co](https://www.mawen.co)，任何配置、使用和答疑问题，可以 👉[点击](#联系我) 联系我，也可以拉你进群沟通。
+一个基于 Spring Boot 的问答社区，支持发帖、多级评论、站内通知、热门标签排行与发帖限流。
 
-## 功能列表  
-开源论坛、问答系统，现有功能多社交平台登录(Github，Gitee)提问、回复、通知、最新问答、最热热大、消除零回复等功能。
+> **项目定位**：本项目基于开源项目 [codedrinker/community](https://github.com/codedrinker/community) 做二次开发与架构改造，不是从零自研。原始版本是 2019 年的 Spring Boot 2.1 + Thymeleaf 服务端渲染架构，我的工作集中在数据层迁移、认证改造、并发问题修复和工程化补齐，具体见「改造记录」一节。
 
-## 当前项目配套的手把手视频教程
-|  标题   |  链接   |
-| --- | --- |
-|  【Spring Boot 实战】论坛项目【第一季】   |  [BV1r4411r7au](https://www.bilibili.com/video/BV1r4411r7au)  |
-|  【Spring Boot 实战】热门话题，经典面试问题实战，TopN 问题【第二季】|  [BV1Z4411f7RK](https://www.bilibili.com/video/BV1Z4411f7RK)  |
-|  【Spring Boot 实战】接入广告流量变现(让你的网站益起来)【第三季】  | [BV1L4411y7J9](https://www.bilibili.com/video/BV1L4411y7J9)  |
-|  【Spring Boot 实战】Vue 零基础入门(前后端分离的前置视频)【第四季】  |   [BV1gE411R7YA](https://www.bilibili.com/video/BV1gE411R7YA) |
-|  【Spring Boot 实战】Java 设计模式实战(加薪的必修课)【第五季】  |   [BV1UK4y1M7PC](https://www.bilibili.com/video/BV1UK4y1M7PC) |
-|  【Spring Boot 实战】快速搭建免费 HTTPS 服务  |   [BV1oJ411K7VT](https://www.bilibili.com/video/BV1oJ411K7VT)  |
-
-## 本地运行手册
-1. 安装必备工具  
-JDK，Maven
-2. 克隆代码到本地
-```sh
-git clone https://github.com/codedrinker/community.git
-````
-3. 运行数据库脚本，创建本地数据库
-```sh
-mvn flyway:migrate
-```
-如果需要使用 MySQL 数据库，运行脚本前修改两处配置
-```
-# src/main/resources/application.properties 
-spring.datasource.url=jdbc:h2:~/community
-spring.datasource.username=sa
-spring.datasource.password=123
-```
-```
-# pom.xml
-<properties>
-    <db.url>jdbc:h2:~/community</db.url>
-    <db.user>sa</db.user>
-    <db.password>123</db.password>
-</properties>
-```
-4. 运行打包命令，生成可执行 jar 文件
-```sh
-mvn package -DskipTests
-```
-4. 运行项目  
-```sh
-java -jar target/community-0.0.1-SNAPSHOT.jar
-```
-如果是线上部署，可以增加配置文件(production.properties)，同时运行命令修改如下
-```sh
-java -jar -Dspring.profiles.active=production target/community-0.0.1-SNAPSHOT.jar
-```
-5. 访问项目
-```
-http://localhost:8887
-```
-
-## 其他
-1. 视频初期未使用 Flyway 之前的数据库脚本
-```sql
-CREATE TABLE USER
-(
-    ID int AUTO_INCREMENT PRIMARY KEY NOT NULL,
-    ACCOUNT_ID VARCHAR(100),
-    NAME VARCHAR(50),
-    TOKEN VARCHAR(36),
-    GMT_CREATE BIGINT,
-    GMT_MODIFIED BIGINT
-);
-```
-2. 生成 Model 等 MyBatis 配置文件的命令
-```
-mvn -Dmybatis.generator.overwrite=true mybatis-generator:generate
-```
-
+---
 
 ## 技术栈
-|  技术   |  链接   |
-| --- | --- |
-|  Spring Boot   |  http://projects.spring.io/spring-boot/#quick-start   |
-|   MyBatis  |  https://mybatis.org/mybatis-3/zh/index.html   |
-|   MyBatis Generator  |  http://mybatis.org/generator/   |
-|   H2  |   http://www.h2database.com/html/main.html  |
-|   Flyway  |   https://flywaydb.org/getstarted/firststeps/maven  |
-|Lombok| https://www.projectlombok.org |
-|Bootstrap|https://v3.bootcss.com/getting-started/|
-|Github OAuth|https://developer.github.com/apps/building-oauth-apps/creating-an-oauth-app/|
-|UFile|https://github.com/ucloud/ufile-sdk-java|
-|Bootstrap|https://v3.bootcss.com/getting-started/|
 
-## 扩展资料
-[Spring 文档](https://spring.io/guides)    
-[Spring Web](https://spring.io/guides/gs/serving-web-content/)   
-[es](https://elasticsearch.cn/explore)    
-[Github deploy key](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys)    
-[Bootstrap](https://v3.bootcss.com/getting-started/)    
-[Github OAuth](https://developer.github.com/apps/building-oauth-apps/creating-an-oauth-app/)    
-[Spring](https://docs.spring.io/spring-boot/docs/2.0.0.RC1/reference/htmlsingle/#boot-features-embedded-database-support)    
-[菜鸟教程](https://www.runoob.com/mysql/mysql-insert-query.html)    
-[Thymeleaf](https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html#setting-attribute-values)    
-[Spring Dev Tool](https://docs.spring.io/spring-boot/docs/2.0.0.RC1/reference/htmlsingle/#using-boot-devtools)  
-[Spring MVC](https://docs.spring.io/spring/docs/5.0.3.RELEASE/spring-framework-reference/web.html#mvc-handlermapping-interceptor)  
-[Markdown 插件](http://editor.md.ipandao.com/)   
-[UFfile SDK](https://github.com/ucloud/ufile-sdk-java)  
-[Count(*) VS Count(1)](https://mp.weixin.qq.com/s/Rwpke4BHu7Fz7KOpE2d3Lw)  
-[Git](https://git-scm.com/download)   
-[Visual Paradigm](https://www.visual-paradigm.com)    
-[Flyway](https://flywaydb.org/getstarted/firststeps/maven)  
-[Lombok](https://www.projectlombok.org)    
-[ctotree](https://www.octotree.io/)   
-[Table of content sidebar](https://chrome.google.com/webstore/detail/table-of-contents-sidebar/ohohkfheangmbedkgechjkmbepeikkej)    
-[One Tab](https://chrome.google.com/webstore/detail/chphlpgkkbolifaimnlloiipkdnihall)    
-[Live Reload](https://chrome.google.com/webstore/detail/livereload/jnihajbhpnppcggbcgedagnkighmdlei/related)  
-[Postman](https://chrome.google.com/webstore/detail/coohjcphdfgbiolnekdpbcijmhambjff)
+| 分层 | 选型 |
+|---|---|
+| Web 框架 | Spring Boot 2.1.4 |
+| 持久层 | MyBatis 3.5.1 + HikariCP |
+| 数据库 | MySQL 8.0，Flyway 管理 19 个版本迁移 |
+| 模板引擎 | Thymeleaf 3（服务端渲染，未做前后端分离） |
+| 认证 | JWT（HS256）存放于 Cookie |
+| 本地缓存 | Guava Cache |
+| 构建 | Maven，`dev`（H2）/ `mysql` 双 profile |
 
-## 更新日志
-- 2019-7-30 修复 session 过期时间很短问题   
-- 2019-8-2 修复因为*和+号产生的搜索异常问题  
-- 2019-8-18 添加首页按照最新、最热、零回复排序  
-- 2019-8-18 修复搜索输入 ? 号出现异常问题
-- 2019-8-22 修复图片大小限制和提问内容为空问题
-- 2019-9-1 添加动态导航栏  
-- 2021-7-5 修复因为网络原因不能拉去到自定义 spring starter 问题
+---
 
-## 联系我
-有任何问题可以扫码下面两个二维码找到我，左边是微信订阅号，关注回复 ‘面试’即可获得我整理的(2W字)阿里面经，右边是个人微信号，有任何技术上面的问题可以给我留言。
-|  微信公众号   |  个人微信   |
-| --- | --- |
-|  码匠笔记  |  fit8295 |
-|  ![](https://mawen-cdn.cn-bj.ufileos.com/wxdyh-qr.jpeg?iopcmd=thumbnail&type=1&scale=50)   |   ![](http://mawen-cdn.cn-bj.ufileos.com/wechat.jpeg?iopcmd=thumbnail&type=1&scale=50)  |
+## 快速开始
+
+### 1. 建库
+
+```sql
+CREATE DATABASE community DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+```
+
+### 2. 配置数据库连接
+
+修改 `pom.xml` 中 `mysql` profile 的四项：
+
+```xml
+<db.url>jdbc:mysql://127.0.0.1:3306/</db.url>
+<db.user>你的账号</db.user>
+<db.password>你的密码</db.password>
+<db.driver>com.mysql.cj.jdbc.Driver</db.driver>
+```
+
+### 3. 执行迁移
+
+```bash
+mvn -Pmysql flyway:migrate
+```
+
+会依次执行 19 个迁移脚本，建 7 张表并写入开发用种子数据。
+
+### 4. 启动
+
+```bash
+mvn -Pmysql spring-boot:run
+```
+
+浏览器打开 `http://localhost:8887`。
+
+### 打包运行
+
+```bash
+mvn -Pmysql clean package -DskipTests
+java -jar target/community-0.0.1-SNAPSHOT.jar
+```
+
+---
+
+## 数据模型
+
+7 张业务表：
+
+| 表 | 作用 |
+|---|---|
+| `user` | 用户，`account_id` 为第三方平台唯一标识 |
+| `question` | 问题，含 `view_count` / `comment_count` / `like_count` / `sticky` |
+| `comment` | 评论，`type=1` 回复问题、`type=2` 回复评论，`parent_id` 指向父级 |
+| `notification` | 站内通知，`outer_id` 指向被回复的问题或评论 |
+| `nav` | 首页导航项 |
+| `ad` | 广告位配置 |
+
+关键关联：
+
+```
+user 1 ──── N question        (question.creator)
+user 1 ──── N comment         (comment.commentator)
+question 1 ─ N comment        (comment.parent_id + type=1)
+comment 1 ── N comment        (comment.parent_id + type=2，二级评论)
+```
+
+评论用**单表自关联**实现多级回复，而不是给每级建一张表：楼层深度靠 `type` 区分，渲染时按 `parent_id` 聚合。代价是查一棵评论树要两次查询（父级 + 子级），收益是表结构稳定、加层级不用改表。
+
+---
+
+## 核心实现
+
+### 1. 认证：JWT 替代「UUID 存库」
+
+原方案登录时生成随机 UUID 存进 `user.token`，每次请求都执行一次 `select ... where token = ?` 验证身份。
+
+改成 JWT（HS256）后：
+
+| | UUID 存库 | JWT |
+|---|---|---|
+| 验证方式 | 查库比对 | 验签，**不查库** |
+| 服务端状态 | 有状态（token 表） | 无状态 |
+| 主动失效 | 删库里的 token | 做不到，需加黑名单 |
+| 多实例部署 | 需要共享存储 | 天然支持 |
+
+**这是一次取舍，不是升级**：JWT 换来无状态，代价是无法主动踢人。用户改密码或管理员封号时，旧 token 在过期前依然有效，只能靠黑名单补救——那又有状态了。
+
+另一个细节：原表 `token varchar(36)` 刚好够存 UUID，装不下 JWT（通常 200+ 字符）。这个字段长度本身就说明 JWT 的设计前提是**不该被存储**。
+
+### 2. 热门标签：小顶堆 TopN
+
+定时任务每 3 小时扫一遍问题表，统计每个标签的热度（出现一次 +5，再加该问题的评论数），用大小为 10 的**小顶堆**取 Top10。
+
+复杂度从全排序的 `O(n log n)` 降到 `O(n log k)`，k=10。
+
+### 3. 发帖限流：固定窗口 + 事件解耦
+
+用户 1 分钟内最多发 2 帖，第 3 次起拦截。计数存在 Guava Cache（`expireAfterWrite(1, MINUTES)`），超限发布 Spring 事件，监听器累计违规次数，达到阈值禁用账号。
+
+**固定窗口的已知缺陷**：窗口边界处可能放过接近 2 倍的请求（比如 12:00:59 发 2 次、12:01:01 再发 2 次）。要严格限制需换滑动窗口（Redis ZSet）或令牌桶。
+
+---
+
+## 改造记录
+
+### 数据层：H2 → MySQL 8
+
+原项目默认跑 H2 文件库，换机器就废。迁移过程中的三个坑：
+
+1. **驱动版本**：`mysql-connector` 5.1.45 不认识 MySQL 8 的 `caching_sha2_password`，报 `Unable to load authentication plugin`。升到 8.0.33 并把驱动类名从 `com.mysql.jdbc.Driver` 换成 `com.mysql.cj.jdbc.Driver`。
+2. **Flyway 占位符**：迁移脚本里出现 `${}` 文本，Flyway 默认会当占位符替换，报 `No value provided for placeholder expressions`。配置 `<placeholderReplacement>false</placeholderReplacement>` 关闭。
+3. **资源过滤损坏字体**：`<resources>` 的 `filtering=true` 作用于整个资源目录，static 下的 woff2 被当文本重新编码（56,780 → 102,826 字节），页面图标全变方块。改为只过滤 `application*.properties`。
+
+### 分页：RowBounds → 游标
+
+原定时任务用 `RowBounds` 做「分批」，实为**逻辑分页**——SQL 里没有 `LIMIT`，每批把全表查回内存再裁剪。
+
+改成基于主键的游标分页（`where id > #{lastId} order by id limit 20`）后，2 万条数据实测：
+
+| 指标 | RowBounds | 游标分页 |
+|---|---|---|
+| 单批返回行数 | 20,000 | 20 |
+| 单次任务总传输 | 2000 万行 | 2 万行 |
+| 耗时 | 576 ms | 484 ms |
+
+耗时只快 16%，因为本机 H2 没有网络开销。真正的问题不是单次慢，而是**传输量随数据量平方增长**——10 万条时旧方案累计传输 5 亿行。
+
+### 限流：修复并发丢计数
+
+并发测试发现 1000 次并发调用下丢失 50 次计数（应拦 998 次，实际 948 次，丢失率 5%）。根因是 `Cache.get` + `put` 分两步非原子，两个线程可能读到同一个旧值。
+
+改用 `ConcurrentMap.merge` 原子累加后计数恢复准确（见 `QuestionRateLimiterTest`）。
+
+同时发现缓存容量设成 10 是个隐患：第 11 个违规用户会挤掉最早那个的计数，而禁用需要累计 60 次——多人违规时风控形同虚设。改为 1000。
+
+---
+
+## 已知问题
+
+- **未做前后端分离**：页面由 Thymeleaf 服务端渲染，接口不是 RESTful，前端无法独立部署。
+- **OAuth 登录已停用**：GitHub/Gitee 回调需要公网地址，本地跑不通，密钥已外置到环境变量。当前用 JWT 直接签发 token 做本地调试。
+- **头像转存任务已禁用**：原逻辑调 UCloud 图床，属第三方付费服务，本地无密钥。
+- **无 CI**：没有 GitHub Actions，测试只在本地跑。
+- **无压测数据**：只有定时任务的单点耗时，没有接口级 QPS / P99。
+- **凭据仍未完全隔离**：打包时数据库密码会写进 jar，生产环境应改为打包后由环境变量注入。
+
+---
+
+## 开发记录
+
+| 日期 | 内容 |
+|---|---|
+| 2026-11-04 | 限流并发缺陷修复、JWT 认证改造、RowBounds 改游标分页 |
+| 2026-11-23 | H2 迁移 MySQL 8、驱动升级、资源过滤修复、种子数据、jar 打包 |
