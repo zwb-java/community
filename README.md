@@ -127,11 +127,11 @@ comment 1 ── N comment        (comment.parent_id + type=2，二级评论)
 
 ### 数据层：H2 → MySQL 8
 
-原项目默认跑 H2 文件库，换机器就废。迁移过程中的三个坑：
+原项目默认跑 H2 文件库，换机器就废。迁移踩了三个坑，**都在构建层**：
 
-1. **驱动版本**：`mysql-connector` 5.1.45 不认识 MySQL 8 的 `caching_sha2_password`，报 `Unable to load authentication plugin`。升到 8.0.33 并把驱动类名从 `com.mysql.jdbc.Driver` 换成 `com.mysql.cj.jdbc.Driver`。
-2. **Flyway 占位符**：迁移脚本里出现 `${}` 文本，Flyway 默认会当占位符替换，报 `No value provided for placeholder expressions`。配置 `<placeholderReplacement>false</placeholderReplacement>` 关闭。
-3. **资源过滤损坏字体**：`<resources>` 的 `filtering=true` 作用于整个资源目录，static 下的 woff2 被当文本重新编码（56,780 → 102,826 字节），页面图标全变方块。改为只过滤 `application*.properties`。
+1. **驱动不认认证插件**：`mysql-connector` 5.1.45 不认识 MySQL 8 的 `caching_sha2_password`，升 8.0.33 并更换驱动类名。
+2. **Flyway 误吞占位符**：SQL 里的 `${}` 被当成 Flyway 占位符，关掉 `placeholderReplacement`。
+3. **资源过滤损坏字体**：`filtering=true` 作用于整个目录，woff2 被当文本重编码（56KB→102KB），图标变方块，收窄为只过滤配置文件。
 
 ### 分页：RowBounds → 游标
 
