@@ -44,10 +44,11 @@
             <properties>
                 <db.url>jdbc:mysql://127.0.0.1:3306/</db.url>
                 <db.user>root</db.user>
-                <db.password>root</db.password>
+                <db.password>123456</db.password>
                 <db.driver>com.mysql.jdbc.Driver</db.driver>
                 <!-- MySQL 才用 ?a=b&c=d 这种查询串（XML 里 & 要写成 &amp;） -->
-                <db.params>?useUnicode=true&amp;characterEncoding=UTF-8</db.params>
+                <db.params>?useUnicode=true&amp;characterEncoding=UTF-8&amp;serverTimezone=Asia/Shanghai&amp;useSSL=false&amp;allowPublicKeyRetrieval=true</db.params>
+
             </properties>
         </profile>
     </profiles>
