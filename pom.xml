@@ -130,7 +130,9 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.6</version>
+            <!-- 1.18.6 在 JDK 17+ 会报 "module jdk.compiler does not opens"，
+                 1.18.30 起支持 JDK 21 的模块系统 -->
+            <version>1.18.30</version>
             <scope>provided</scope>
         </dependency>
         <dependency>

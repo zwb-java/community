@@ -11,6 +11,14 @@ public interface QuestionExtMapper {
 
     int incCommentCount(Question record);
 
+    int incLikeCount(Question record);
+
+    /**
+     * 直接把 like_count 覆盖成指定值。
+     * 定时落库用这个而不是 incLikeCount —— Redis 里的值才是准的，直接覆盖比算差值简单。
+     */
+    int updateLikeCountById(@Param("id") Long id, @Param("likeCount") Integer likeCount);
+
     List<Question> selectRelated(Question question);
 
     Integer countBySearch(QuestionQueryDTO questionQueryDTO);

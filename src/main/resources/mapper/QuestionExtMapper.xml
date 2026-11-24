@@ -27,6 +27,20 @@
     comment_count = comment_count + #{commentCount,jdbcType=INTEGER}
     where id = #{id}
     </update>
+    <update id="incLikeCount" parameterType="life.majiang.community.model.Question">
+        update question
+        set
+            like_count = like_count + #{likeCount,jdbcType=INTEGER}
+        where id = #{id}
+    </update>
+
+    <update id="updateLikeCountById">
+        update question
+        set
+            like_count = #{likeCount}
+        where id = #{id}
+    </update>
+
 
     <select id="selectRelated" parameterType="life.majiang.community.model.Question" resultMap="BaseResultMap">
         select * from question
