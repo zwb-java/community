@@ -118,6 +118,54 @@ function collapseComments(e) {
     }
 }
 
+/**
+ * 点赞：页面加载时查一次当前状态，点击时切换
+ */
+$(function () {
+    var btn = $("#like-btn");
+    if (btn.length === 0) {
+        return;
+    }
+    var questionId = btn.data("id");
+    $.getJSON("/like/" + questionId, function (response) {
+        if (response.code === 200) {
+            renderLike(btn, response.data.liked, response.data.count);
+        }
+    });
+});
+
+function toggleLike(el) {
+    var btn = $(el);
+    var questionId = btn.data("id");
+    // 按钮上有 liked 这个 class 说明当前已赞，再点就是取消
+    var liked = btn.hasClass("liked");
+
+    $.ajax({
+        type: liked ? "DELETE" : "POST",
+        url: "/like/" + questionId,
+        success: function (response) {
+            if (response.code === 200) {
+                renderLike(btn, response.data.liked, response.data.count);
+            } else {
+                alert(response.message);
+            }
+        },
+        dataType: "json"
+    });
+}
+
+/**
+ * 根据后端返回的状态刷新按钮：数字 + 是否高亮
+ */
+function renderLike(btn, liked, count) {
+    $("#like-count").text(count);
+    if (liked) {
+        btn.addClass("liked").css("color", "#d9534f");
+    } else {
+        btn.removeClass("liked").css("color", "");
+    }
+}
+
 function showSelectTag() {
     $("#select-tag").show();
 }
