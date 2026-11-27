@@ -1,0 +1,12 @@
+-- 给 question.title 加普通索引。
+--
+-- 注意：项目里首页搜索用的是前导通配 like '%keyword%'，这个索引用不上
+-- （可以用 EXPLAIN 验证：type=ALL，key=NULL，Extra=Using where）。
+-- 加它的实际价值是：
+--   1. 等值查询（后台按标题精确查找）能走 ref
+--   2. 前缀匹配 like 'keyword%' 能走 range
+--   3. 作为索引失效的对比实验基线（有索引才谈得上"失效"）
+--
+-- 说明：这条是手工执行过 ALTER TABLE 之后补的迁移。
+-- 本地如果已经存在 idx_title，先执行 DROP INDEX idx_title ON question; 再跑迁移。
+CREATE INDEX idx_title ON question (title);
