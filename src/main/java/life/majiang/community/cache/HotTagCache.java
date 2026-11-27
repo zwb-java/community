@@ -30,6 +30,9 @@ public class HotTagCache {
     /** 全站共用一个榜单；如果要按周/按月分榜，key 里带上周期即可，如 hot:tag:202611 */
     private static final String HOT_TAG_KEY = "hot:tag";
 
+    /** 写入用的临时榜，写完用 RENAME 原子切换到正式 key */
+    private static final String HOT_TAG_TMP_KEY = "hot:tag:tmp";
+
     private static final int TOP_N = 10;
 
     @Autowired
@@ -42,22 +45,26 @@ public class HotTagCache {
     private volatile List<String> fallback = Collections.emptyList();
 
     /**
-     * 全量刷新榜单：先删旧榜，再逐个写入。
+     * 全量刷新榜单：先写到临时 key，再用 RENAME 原子切换。
      *
      * <p>为什么要先删：如果某个标签上一轮在榜、这一轮掉出去了，只 ZADD 是删不掉它的，
      * 它会带着旧分数一直留在 ZSet 里。全量刷新就必须先清空。
      *
-     * <p>代价：delete 和 add 之间有极短的"空榜"窗口（毫秒级）。
-     * 严格做法是写到临时 key 再 RENAME 原子切换，这个量级下没做。
+     * <p>为什么用临时 key：如果直接在正式 key 上先 DEL 再写，中间会有毫秒级的"空榜"窗口，
+     * 这个瞬间进来的请求会看到空列表。改成写临时 key + {@code RENAME} 之后，
+     * RENAME 是单条命令，原子执行——读方要么看到旧榜、要么看到新榜，不会看到中间态。
+     *
+     * <p>附带好处：RENAME 之前旧榜一直完好，万一新榜算错了，至少还能看到上一次的结果。
      */
     public void updateTags(Map<String, Integer> tags) {
         if (tags == null || tags.isEmpty()) {
             return;
         }
         try {
-            redisTemplate.delete(HOT_TAG_KEY);
+            redisTemplate.delete(HOT_TAG_TMP_KEY);
             tags.forEach((name, score) ->
-                    redisTemplate.opsForZSet().add(HOT_TAG_KEY, name, score.doubleValue()));
+                    redisTemplate.opsForZSet().add(HOT_TAG_TMP_KEY, name, score.doubleValue()));
+            redisTemplate.rename(HOT_TAG_TMP_KEY, HOT_TAG_KEY);
 
             fallback = topN();
             log.info("HOT_TAG_UPDATED total={} top={}", tags.size(), fallback);
